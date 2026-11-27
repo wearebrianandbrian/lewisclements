@@ -317,6 +317,7 @@ window.PROJECTS = [
     slug: 'crank-up-the-comedy',
     title: 'Crank Up the Comedy',
     client: 'Channel 4',
+    award: 'Bronze, Best Comedy, GEMA 2026',
     year: '2026',
     role: 'Edit & voiceover',
     intro: [
