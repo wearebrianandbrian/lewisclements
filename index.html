@@ -350,7 +350,7 @@ section[id]{scroll-margin-top:64px}
       </div>
       <p class="swipe-hint" aria-hidden="true">Swipe <span class="arr">&rarr;</span></p>
       <div class="phones">
-        <button type="button" class="phone" style="--k:-3;--a:3;background-image:url(media/social/dexter.jpg)" data-full="media/dexter/tiktok.mp4" data-project="dexter" data-title="Dexter" aria-label="Watch Dexter"><video muted loop playsinline preload="none" src="media/social/dexter.mp4"></video><span class="watch" aria-hidden="true">&#9654; Watch</span></button>
+        <button type="button" class="phone" style="--k:-3;--a:3;background-image:url(media/social/pool/virgin-1.jpg)" data-full="media/virgin-island/social-1.mp4" data-project="virgin-island" data-title="Virgin Island" aria-label="Watch Virgin Island"><video muted loop playsinline preload="none" src="media/social/pool/virgin-1.mp4"></video><span class="watch" aria-hidden="true">&#9654; Watch</span></button>
         <button type="button" class="phone" style="--k:-2;--a:2;background-image:url(media/social/criminally.jpg)" data-full="media/criminally-funny/social-2.mp4" data-project="criminally-funny" data-title="Criminally Funny Comedy" aria-label="Watch Criminally Funny Comedy"><video muted loop playsinline preload="none" src="media/social/criminally.mp4"></video><span class="watch" aria-hidden="true">&#9654; Watch</span></button>
         <button type="button" class="phone" style="--k:-1;--a:1;background-image:url(media/social/pool/mafsaus-brothers.jpg)" data-full="media/mafs-australia/social-brothers.mp4" data-project="mafs-australia" data-title="Married at First Sight Australia" aria-label="Watch Married at First Sight Australia"><video muted loop playsinline preload="none" src="media/social/pool/mafsaus-brothers.mp4"></video><span class="watch" aria-hidden="true">&#9654; Watch</span></button>
         <button type="button" class="phone" style="--k:0;--a:0;background-image:url(media/social/crank.jpg)" data-full="media/crank-up-the-comedy/social-1.mp4" data-project="crank-up-the-comedy" data-title="Crank Up the Comedy" aria-label="Watch Crank Up the Comedy"><video muted loop playsinline preload="none" src="media/social/crank.mp4"></video><span class="watch" aria-hidden="true">&#9654; Watch</span></button>
@@ -492,19 +492,27 @@ section[id]{scroll-margin-top:64px}
    ['wicks-meta','media/joe-wicks/joewickslicencedtokillyou-clips-sep-metareel-16x9-15-final-tapandhold.mp4','joe-wicks','Joe Wicks'],
    ['mafs-motion','media/mafs/mafs-uk-motion-6s.mp4','married-at-first-sight','Married at First Sight UK'],
    ['eeb-cine','media/everyone-else-burns/eeb-cinemagraph.mp4','everyone-else-burns','Everyone Else Burns'],
-   ['mafsaus-bronte','media/mafs-australia/social-bronte-harrison.mp4','mafs-australia','Married at First Sight Australia']
+   ['mafsaus-bronte','media/mafs-australia/social-bronte-harrison.mp4','mafs-australia','Married at First Sight Australia'],
+   ['virgin-2','media/virgin-island/social-2.mp4','virgin-island','Virgin Island'],
+   ['virgin-3','media/virgin-island/social-3.mp4','virgin-island','Virgin Island']
   ].forEach(function(x){pool.push({full:x[1],project:x[2],title:x[3],prev:'media/social/pool/'+x[0]+'.mp4',poster:'media/social/pool/'+x[0]+'.jpg'})});
   pool.push({full:'media/below-deck/social-1.mp4',project:'below-deck',title:'Below Deck',prev:'media/social/belowdeck.mp4',poster:'media/social/belowdeck.jpg'});
   pool.push({full:'media/joe-wicks/reel-vertical.mp4',project:'joe-wicks',title:'Joe Wicks',prev:'media/social/wicks.mp4',poster:'media/social/wicks.jpg'});
+  pool.push({full:'media/dexter/tiktok.mp4',project:'dexter',title:'Dexter',prev:'media/social/dexter.mp4',poster:'media/social/dexter.jpg'});
   pool.push({full:'media/mitchell-webb/mw-2.mp4',project:'mitchell-and-webb',title:'Mitchell and Webb',prev:'media/social/mitchellwebb.mp4',poster:'media/social/mitchellwebb.jpg'});
   pool.push({full:'media/gogglebox/celebritygogglebox-singlescene-tiktok-9x16-15.mp4',project:'celebrity-gogglebox',title:'Celebrity Gogglebox',prev:'media/social/gogglebox.mp4',poster:'media/social/gogglebox.jpg'});
+  // Every cut gets shown once before any of them comes round again.
+  var seen=phones.map(function(b){return b.dataset.full});
   function pickSet(){
     var shown=phones.map(function(b){return b.dataset.full});
-    var fresh=pool.filter(function(c){return shown.indexOf(c.full)<0}),rest=pool.filter(function(c){return shown.indexOf(c.full)>=0});
     function mix(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
-    var order=mix(fresh).concat(mix(rest)),out=[],titles=[];
-    order.forEach(function(c){if(out.length<phones.length&&titles.indexOf(c.title)<0){out.push(c);titles.push(c.title)}});
-    order.forEach(function(c){if(out.length<phones.length&&out.indexOf(c)<0)out.push(c)});
+    var unseen=mix(pool.filter(function(c){return seen.indexOf(c.full)<0})),
+        spare=mix(pool.filter(function(c){return seen.indexOf(c.full)>=0&&shown.indexOf(c.full)<0})),
+        onScreen=mix(pool.filter(function(c){return shown.indexOf(c.full)>=0})),out=[],titles=[];
+    function take(list,distinct){list.forEach(function(c){if(out.length<phones.length&&out.indexOf(c)<0&&(!distinct||titles.indexOf(c.title)<0)){out.push(c);titles.push(c.title)}})}
+    take(unseen,true);take(unseen,false);take(spare,true);take(spare,false);take(onScreen,false);
+    var left=pool.filter(function(c){return seen.indexOf(c.full)<0&&out.indexOf(c)<0}).length;
+    if(left){out.forEach(function(c){seen.push(c.full)})}else{seen=out.map(function(c){return c.full})}
     return out;
   }
   function fill(set){

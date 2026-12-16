@@ -457,6 +457,12 @@ window.PROJECTS = [
     hero: 'media/virgin-island/trailer-40.mp4',
     filmsLabel: 'Cutdown',
     films: ['media/virgin-island/trailer-15.mp4'],
+    socialLabel: 'Social',
+    social: [
+      { src: 'media/virgin-island/social-1.mp4', ratio: 0.5625 },
+      { src: 'media/virgin-island/social-2.mp4', ratio: 0.5625 },
+      { src: 'media/virgin-island/social-3.mp4', ratio: 0.5625 },
+    ],
   },
   {
     slug: 'mafs-united',
