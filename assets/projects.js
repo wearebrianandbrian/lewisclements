@@ -534,4 +534,15 @@ window.PROJECTS = [
     cover: 'media/jason-bourne/trailer-40.poster.jpg',
     hero: 'media/jason-bourne/trailer-40.mp4',
   },
+  {
+    slug: 'first-dates-hotel',
+    title: 'First Dates Hotel',
+    client: 'Channel 4',
+    intro: [],
+    cover: 'media/first-dates-hotel/tiktok-poll.poster.jpg',
+    socialLabel: 'Social',
+    social: [
+      { src: 'media/first-dates-hotel/tiktok-poll.mp4', ratio: 0.5625 },
+    ],
+  },
 ];
