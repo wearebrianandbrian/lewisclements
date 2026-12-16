@@ -442,6 +442,10 @@ window.PROJECTS = [
     intro: [],
     cover: 'media/celeb-sas/trailer.poster.jpg',
     hero: 'media/celeb-sas/trailer.mp4',
+    socialLabel: 'Social',
+    social: [
+      { src: 'media/celeb-sas/snapchat.mp4', ratio: 0.5625 },
+    ],
   },
   {
     slug: 'virgin-island',
