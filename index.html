@@ -509,8 +509,9 @@ section[id]{scroll-margin-top:64px}
     var unseen=mix(pool.filter(function(c){return seen.indexOf(c.full)<0})),
         spare=mix(pool.filter(function(c){return seen.indexOf(c.full)>=0&&shown.indexOf(c.full)<0})),
         onScreen=mix(pool.filter(function(c){return shown.indexOf(c.full)>=0})),out=[],titles=[];
-    function take(list,distinct){list.forEach(function(c){if(out.length<phones.length&&out.indexOf(c)<0&&(!distinct||titles.indexOf(c.title)<0)){out.push(c);titles.push(c.title)}})}
-    take(unseen,true);take(unseen,false);take(spare,true);take(spare,false);take(onScreen,false);
+    // one cut per show in each set
+    function take(list){list.forEach(function(c){if(out.length<phones.length&&titles.indexOf(c.project)<0){out.push(c);titles.push(c.project)}})}
+    take(unseen);take(spare);take(onScreen);
     var left=pool.filter(function(c){return seen.indexOf(c.full)<0&&out.indexOf(c)<0}).length;
     if(left){out.forEach(function(c){seen.push(c.full)})}else{seen=out.map(function(c){return c.full})}
     return out;
